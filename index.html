@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einstein Puzzle</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: rgba(0,0,0,0.75);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+h1 {
+    text-align: center;
+    color: #ffd700;
+}
+
+h3 {
+    color: #ffcc00;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.clues li {
+    margin: 8px 0;
+}
+
+.houses {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.house {
+    width: 70px;
+    height: 70px;
+    background: #ffffff22;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.house:hover {
+    background: #ffffff55;
+}
+
+.question {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 12px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #ffd700;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffcc00;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 Einstein Puzzle</h1>
+
+    <p>If you solve this without any chatbot, you have a genius mindset!</p>
+
+    <!-- DESCRIPTION -->
+    <h3>🧩 Puzzle Description:</h3>
+    <p>There are <b>5 houses</b> in a row. Each house has a different:</p>
+
+    <ul>
+        <li>🎨 Color</li>
+        <li>👤 Nationality of the owner</li>
+        <li>🐶 Pet</li>
+        <li>🥤 Drink</li>
+        <li>🚬 Cigarette brand</li>
+    </ul>
+
+    <p>Using the clues below, determine who owns the fish.</p>
+
+    <!-- CLUES -->
+    <h3>📜 Clues:</h3>
+    <ul class="clues">
+        <li>The Brit lives in the red house.</li>
+        <li>The Swede keeps dogs.</li>
+        <li>The Dane drinks tea.</li>
+        <li>The green house is immediately to the left of the white house.</li>
+        <li>The green house owner drinks coffee.</li>
+        <li>The person who smokes Pall Mall keeps birds.</li>
+        <li>The yellow house owner smokes Dunhill.</li>
+        <li>The man in the center house drinks milk.</li>
+        <li>The Norwegian lives in the first house.</li>
+        <li>The person who smokes Blend lives next to the one who keeps cats.</li>
+        <li>The person who keeps horses lives next to the one who smokes Dunhill.</li>
+        <li>The man who smokes BlueMaster drinks beer.</li>
+        <li>The German smokes Prince.</li>
+        <li>The Norwegian lives next to the blue house.</li>
+        <li>The person who smokes Blend has a neighbor who drinks water.</li>
+    </ul>
+
+    <!-- QUESTION -->
+    <div class="question">
+        ❓ Who owns the fish?
+    </div>
+
+    <input type="text" id="answer" placeholder="Type your answer...">
+
+    <button onclick="checkAnswer()">Check Answer</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function checkAnswer() {
+    let ans = document.getElementById("answer").value.toLowerCase().trim();
+    let result = document.getElementById("result");
+
+    if(ans === "german") {
+        result.innerHTML = "✅ Correct! The German owns the fish 🐟";
+        result.style.color = "lightgreen";
+    } 
+    else if(ans === "") {
+        result.innerHTML = "⚠️ Please enter an answer!";
+        result.style.color = "orange";
+    }
+    else {
+        result.innerHTML = "❌ Incorrect! Try again.";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
